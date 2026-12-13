@@ -1,0 +1,39 @@
+{
+    "name": "Streamlit Python Environment",
+
+    "image": "mcr.microsoft.com/devcontainers/python:3.12-bullseye",
+
+    "customizations": {
+        "codespaces": {
+            "openFiles": [
+                "README.md",
+                "app.py"
+            ]
+        },
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance"
+            ]
+        }
+    },
+
+    "forwardPorts": [
+        8501
+    ],
+
+    "postCreateCommand": "python -m pip install -r requirements.txt",
+
+    "postAttachCommand": {
+        "server": "streamlit run app.py --server.address 0.0.0.0"
+    },
+
+    "portsAttributes": {
+        "8501": {
+            "label": "Streamlit Application",
+            "onAutoForward": "openPreview"
+        }
+    },
+
+    "remoteUser": "vscode"
+}
